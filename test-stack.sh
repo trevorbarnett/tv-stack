@@ -113,7 +113,7 @@ fi
 # ============================================================
 header "Containers"
 
-EXPECTED_SERVICES="gluetun qbittorrent deunhealth prowlarr flaresolverr radarr sonarr lidarr bazarr jellyfin seerr"
+EXPECTED_SERVICES="gluetun qbittorrent deunhealth prowlarr flaresolverr radarr sonarr lidarr bazarr seerr"
 
 for svc in $EXPECTED_SERVICES; do
     STATUS=$(docker inspect --format '{{.State.Status}}' "$svc" 2>/dev/null)
@@ -262,7 +262,6 @@ check_http radarr 7878
 check_http sonarr 8989
 check_http lidarr 8686
 check_http bazarr 6767
-check_http jellyfin 8096
 check_http seerr 5055
 
 # ============================================================
